@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ACME CONTINUUM | 2027 캘린더 및 배경화면</title>
+  <meta name="description" content="아크메컨티뉴엄 구름과 수증기 2027 연간 달력, 1월 순수 달력, 스마트폰 배경화면 9종 무료 다운로드" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ACME CONTINUUM | 2027 캘린더 및 배경화면" />
+  <meta property="og:description" content="데스크탑 4K 연력, 아이패드 연력, 1월 순수 달력, 폰 배경화면 9종 무료 배포" />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #E7ECF3;
+      --surface: #FFFFFF;
+      --stage: #EEF2F7;
+      --well: #DCE2EB;
+      --ink: #14171D;
+      --muted: #5A6475;
+      --sky-dark: #2B749E;
+      --sky-light: #85C5EC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+      padding: 0 18px 72px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Peeking Characters perched flush on top edge of Smoked Obsidian Hero */
+    .hero-shell {
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .peek-characters {
+      width: 224px;
+      height: auto;
+      display: block;
+      margin-bottom: -3px;
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.12));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Smoked Obsidian Glass Hero Anchor */
+    .hero {
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #212630 0%, #0E1015 100%);
+      color: #FFFFFF;
+      padding: 40px 36px 38px;
+      box-shadow:
+        0 26px 60px rgba(10, 14, 22, 0.24),
+        0 6px 16px rgba(10, 14, 22, 0.14),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-logo {
+      height: 40px;
+      width: auto;
+      display: block;
+      opacity: 0.94;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+      color: #FAFAFA;
+    }
+
+    .hero h1 span {
+      color: var(--sky-light);
+    }
+
+    .hero p {
+      margin-top: 12px;
+      font-size: clamp(14.5px, 2vw, 17px);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 540px;
+    }
+
+    .hero-tip { display: none; }
+
+    /* Recessed Well Filter Tray */
+    .filter-bar {
+      margin: 30px auto 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .filter-well {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--well);
+      box-shadow:
+        inset 0 2px 6px rgba(15, 23, 42, 0.11),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .filter-well::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #4B5566;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      padding: 10px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.10),
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 #FFFFFF;
+    }
+
+    .tab-btn .cnt {
+      margin-left: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sky-dark);
+    }
+
+    /* Grid of Borderless Floating Dimensional Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 14px 34px rgba(15, 23, 42, 0.07),
+        0 2px 6px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 20px 42px rgba(15, 23, 42, 0.10),
+        0 4px 10px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .card.hidden { display: none; }
+
+    /* True-ratio Studio Preview Stage */
+    .stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 15px;
+      background: var(--stage);
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      transition: transform 0.25s ease;
+    }
+
+    .stage.phone-stage img {
+      height: 100%;
+      width: auto;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+    }
+
+    .stage.card-stage img {
+      height: 100%;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .stage:hover img { transform: scale(1.025); }
+
+    .card-body {
+      padding: 16px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-spec {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* 3D Pressable Obsidian CTA */
+    .btn-dl {
+      appearance: none;
+      border: 0;
+      text-decoration: none;
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #282E3A 0%, #11141A 100%);
+      box-shadow:
+        0 6px 16px rgba(14, 17, 24, 0.22),
+        0 1px 2px rgba(14, 17, 24, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-dl:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 8px rgba(14, 17, 24, 0.20);
+    }
+
+    .btn-view {
+      appearance: none;
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #364050;
+      background: #F1F4F8;
+      box-shadow:
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 #FFFFFF;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-view:hover { background: #E6ECF3; }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      text-align: center;
+      color: #6B7586;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .footer strong {
+      color: #262D38;
+      font-weight: 700;
+    }
+
+    /* Full-Screen Original Image Lightbox (iOS Instagram In-App Browser Friendly) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 12, 16, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px 28px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .lb-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lb-close {
+      appearance: none;
+      border: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+
+    .lb-guide {
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--sky-light);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .lb-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .lb-btn-primary {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      color: #11141A;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lb-btn-sub {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #14171D;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(10, 14, 22, 0.30);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 0 14px 56px; }
+      .hero-shell { padding-top: 20px; }
+      .peek-characters { width: 178px; }
+      .hero { border-radius: 24px; padding: 30px 22px 30px; }
+      .hero-logo { height: 32px; margin-bottom: 16px; }
+      .filter-bar { margin: 20px auto 20px; }
+      .filter-well { flex-wrap: wrap; justify-content: center; gap: 5px; padding: 6px; }
+      .tab-btn { padding: 8px 12px; font-size: 13px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .card { padding: 14px; border-radius: 20px; }
+      .stage { aspect-ratio: 4 / 3; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero-shell">
+      <img class="peek-characters" src="assets/peek-duo.png" alt="아크메 구름과 수증기" />
+      <header class="hero">
+        <img class="hero-logo" src="assets/continuum-logo-white.png" alt="ACME CONTINUUM" />
+        <h1><span>2027</span> 캘린더 &amp; 배경화면</h1>
+        <p>아크메 구름과 수증기 2027 연간 달력, 1월 순수 달력, 스마트폰 잠금화면을 고화질 원본으로 자유롭게 저장하세요.</p>
+      </header>
+    </div>
+
+    <nav class="filter-bar" aria-label="카테고리 필터">
+      <div class="filter-well" id="filterWell">
+        <button class="tab-btn active" data-cat="all">전체<span class="cnt">9</span></button>
+        <button class="tab-btn" data-cat="phone">폰 배경<span class="cnt">4</span></button>
+        <button class="tab-btn" data-cat="desktop">데스크탑<span class="cnt">2</span></button>
+        <button class="tab-btn" data-cat="ipad">아이패드<span class="cnt">2</span></button>
+        <button class="tab-btn" data-cat="postcard">엽서 달력<span class="cnt">1</span></button>
+      </div>
+    </nav>
+
+    <main class="grid" id="cardGrid"></main>
+
+    <footer class="footer">
+      <strong>ACME CONTINUUM</strong> / 아크메영어학원<br />
+      개인 비상업적 배경화면 및 캘린더 용도로 자유롭게 사용해 주세요.
+    </footer>
+  </div>
+
+  <!-- Full-screen Original Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="원본 이미지 미리보기">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle"></div>
+      <button class="lb-close" id="lbClose" aria-label="닫기">&times;</button>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-guide">아이폰 및 인스타 앱에서는 위 이미지를 길게 눌러 “사진에 저장”을 선택해 주세요</div>
+    <div class="lb-actions">
+      <a class="lb-btn-primary" id="lbDownload" href="" download="">원본 PNG 저장</a>
+      <a class="lb-btn-sub" id="lbOpen" href="" target="_blank" rel="noopener">원본 새 탭 열기</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        cat: "phone",
+        catLabel: "스마트폰 배경화면",
+        title: "2027년 1월 다크 순수 달력",
+        spec: "1290 × 2796 / 스마트폰 잠금화면",
+        file: "files/ACME_2027_01_Phone_Dark_Calendar.png",
+        thumb: "thumbs/ACME_2027_01_Phone_Dark_Calendar.jpg",
+        stageCls: "phone-stage"
+      },
+      {
+        cat: "phone",
+        catLabel: "스마트폰 배경화면",
+        title: "2027년 1월 젤리 3D 순수 달력",
+        spec: "1290 × 2796 / 스마트폰 잠금화면",
+        file: "files/ACME_2027_01_Phone_Jelly3D_Calendar.png",
+        thumb: "thumbs/ACME_2027_01_Phone_Jelly3D_Calendar.jpg",
+        stageCls: "phone-stage"
+      },
+      {
+        cat: "phone",
+        catLabel: "스마트폰 배경화면",
+        title: "다크 클린 배경 (무달력)",
+        spec: "1290 × 2796 / 스마트폰 잠금화면",
+        file: "files/ACME_2027_01_Phone_Dark_Clean.png",
+        thumb: "thumbs/ACME_2027_01_Phone_Dark_Clean.jpg",
+        stageCls: "phone-stage"
+      },
+      {
+        cat: "phone",
+        catLabel: "스마트폰 배경화면",
+        title: "젤리 3D 클린 배경 (무달력)",
+        spec: "1290 × 2796 / 스마트폰 잠금화면",
+        file: "files/ACME_2027_01_Phone_Jelly3D_Clean.png",
+        thumb: "thumbs/ACME_2027_01_Phone_Jelly3D_Clean.jpg",
+        stageCls: "phone-stage"
+      },
+      {
+        cat: "desktop",
+        catLabel: "데스크탑 2027 연력",
+        title: "2027 연간 달력 라이트 (4K)",
+        spec: "3840 × 2160 / 16:9 데스크탑",
+        file: "files/ACME_2027_Desktop_Yearly_Light_4K.png",
+        thumb: "thumbs/ACME_2027_Desktop_Yearly_Light_4K.jpg",
+        stageCls: ""
+      },
+      {
+        cat: "desktop",
+        catLabel: "데스크탑 2027 연력",
+        title: "2027 연간 달력 다크 (4K)",
+        spec: "3840 × 2160 / 16:9 데스크탑",
+        file: "files/ACME_2027_Desktop_Yearly_Dark_4K.png",
+        thumb: "thumbs/ACME_2027_Desktop_Yearly_Dark_4K.jpg",
+        stageCls: ""
+      },
+      {
+        cat: "ipad",
+        catLabel: "아이패드 2027 연력",
+        title: "2027 연간 달력 라이트",
+        spec: "2732 × 2048 / 4:3 아이패드",
+        file: "files/ACME_2027_iPad_Yearly_Light.png",
+        thumb: "thumbs/ACME_2027_iPad_Yearly_Light.jpg",
+        stageCls: ""
+      },
+      {
+        cat: "ipad",
+        catLabel: "아이패드 2027 연력",
+        title: "2027 연간 달력 다크",
+        spec: "2732 × 2048 / 4:3 아이패드",
+        file: "files/ACME_2027_iPad_Yearly_Dark.png",
+        thumb: "thumbs/ACME_2027_iPad_Yearly_Dark.jpg",
+        stageCls: ""
+      },
+      {
+        cat: "postcard",
+        catLabel: "2027년 1월 엽서 달력",
+        title: "2027년 1월 겨울 엽서 달력",
+        spec: "2160 × 2700 / 4:5 이미지",
+        file: "files/ACME_2027_01_Postcard_Calendar.png",
+        thumb: "thumbs/ACME_2027_01_Postcard_Calendar.jpg",
+        stageCls: "card-stage"
+      }
+    ];
+
+    const isIOSInApp = /Instagram|FBAN|FBAV/i.test(navigator.userAgent) && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const grid = document.getElementById("cardGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbImg = document.getElementById("lbImg");
+    const lbDownload = document.getElementById("lbDownload");
+    const lbOpen = document.getElementById("lbOpen");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function openLightbox(item) {
+      lbTitle.textContent = item.title;
+      lbImg.src = item.file;
+      lbImg.alt = item.title;
+      const fname = item.file.split("/").pop();
+      lbDownload.href = item.file;
+      lbDownload.setAttribute("download", fname);
+      lbOpen.href = item.file;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    async function handleDownload(e, item) {
+      if (isIOSInApp) {
+        e.preventDefault();
+        openLightbox(item);
+        showToast("이미지를 길게 눌러 사진에 저장해 주세요");
+        return;
+      }
+      showToast("원본 고화질 PNG 다운로드를 시작합니다");
+    }
+
+    ITEMS.forEach((item) => {
+      const fname = item.file.split("/").pop();
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.cat = item.cat;
+
+      card.innerHTML = `
+        <div class="stage ${item.stageCls}" role="button" tabindex="0" aria-label="${item.title} 크게 보기">
+          <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${item.catLabel}</div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-spec">${item.spec}</div>
+          <div class="actions">
+            <a class="btn-dl" href="${item.file}" download="${fname}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              원본 저장
+            </a>
+            <button class="btn-view" type="button">크게 보기</button>
+          </div>
+        </div>
+      `;
+
+      const stage = card.querySelector(".stage");
+      const viewBtn = card.querySelector(".btn-view");
+      const dlBtn = card.querySelector(".btn-dl");
+
+      stage.addEventListener("click", () => openLightbox(item));
+      stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(item); } });
+      viewBtn.addEventListener("click", () => openLightbox(item));
+      dlBtn.addEventListener("click", (e) => handleDownload(e, item));
+
+      grid.appendChild(card);
+    });
+
+    // Category filter tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".card").forEach((c) => {
+          c.classList.toggle("hidden", cat !== "all" && c.dataset.cat !== cat);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
